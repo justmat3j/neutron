@@ -8,6 +8,8 @@ Neutron is an open-source compatibility layer intended to help Windows GDK games
 
 - Read `README.md` and `PLAN.md` before making project changes.
 - Keep changes scoped to the documented compatibility-layer goals; do not imply that every GDK game or Minecraft edition works unless verified.
+- Support Microsoft account sign-in and make GDK downloads available only through the Microsoft Store while the user is signed in. If the Store does not provide a supported route for a target component on Linux, document the blocker rather than using unofficial sources or bypassing Store access controls.
+- Use Microsoft-supported authentication flows (such as browser-based OAuth where applicable). Never collect or store a user's Microsoft password; protect and minimize tokens and provide sign-out/revocation behavior.
 - Prefer small, reviewable changes and document user-visible limitations and platform requirements.
 - Keep Windows game binaries and proprietary runtime components out of the repository. Integrate with user-installed or properly redistributable components.
 - Do not implement DRM circumvention, license checks bypasses, or redistribution of proprietary Microsoft/Xbox components. Use documented and legally distributable interfaces.
@@ -25,3 +27,4 @@ Use Rust for the core application and orchestration layer unless the discovery p
 - The repository currently contains only a short README and license; do not assume there is an existing architecture or working codebase.
 - Follow the staged plan in `PLAN.md`; start with requirements and feasibility validation rather than building a broad compatibility layer at once.
 - Keep external integrations optional where possible and report missing Wine/Bottles installations with actionable errors.
+- Do not bundle GDK downloads in Neutron. Download through the Microsoft Store only after successful sign-in, and make account, license, Store availability, and download failures clear to the user.
