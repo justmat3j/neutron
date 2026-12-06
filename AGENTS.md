@@ -8,11 +8,11 @@ Neutron is an open-source compatibility layer intended to help Windows GDK games
 
 - Read `README.md` and `PLAN.md` before making project changes.
 - Keep changes scoped to the documented compatibility-layer goals; do not imply that every GDK game or Minecraft edition works unless verified.
-- Support Microsoft account sign-in and make GDK downloads available only through the Microsoft Store while the user is signed in. If the Store does not provide a supported route for a target component on Linux, document the blocker rather than using unofficial sources or bypassing Store access controls.
+- Support Microsoft account sign-in and make GDK downloads available only through the Microsoft Store while the user is signed in. Xodus is explicitly permitted as an alternative Store integration for supported games and platforms, provided its own Microsoft sign-in and license checks succeed. If neither Store nor Xodus provides a supported route for a target component, document the blocker rather than using other unofficial sources or bypassing Store access controls.
 - Use Microsoft-supported authentication flows (such as browser-based OAuth where applicable). Never collect or store a user's Microsoft password; protect and minimize tokens and provide sign-out/revocation behavior.
 - Prefer small, reviewable changes and document user-visible limitations and platform requirements.
 - Keep Windows game binaries and proprietary runtime components out of the repository. Integrate with user-installed or properly redistributable components.
-- Do not implement DRM circumvention, license checks bypasses, or redistribution of proprietary Microsoft/Xbox components. Use documented and legally distributable interfaces.
+- Implement Xodus Store integration wherever its backend supports the target, but gate catalog, license, download, extraction, install, and launch operations on an active authenticated Microsoft account with the required entitlement.
 - Handle game paths, user data, and process arguments safely. Avoid shell-string construction for launching processes; use argument vectors and validate paths.
 - Keep Wine/Bottles-specific behavior behind explicit adapters so the compatibility logic can be tested independently.
 - Add or update tests alongside implementation once the project has a defined build system. Include tests for failure paths and unsupported configurations.
